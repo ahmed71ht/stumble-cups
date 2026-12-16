@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحميل Stumble Cups</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #ffffff;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #f97316;
+      color: #ffffff;
+      padding: 20px 24px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.2);
+    }
+
+    header h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+
+    .box {
+      width: 100%;
+      max-width: 420px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .icon-circle {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background-color: #fff7ed;
+      border: 2px solid #fdba74;
+      color: #ea580c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    p.desc {
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+    }
+
+    .pill {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 20px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 10px;
+      transition: background-color 0.2s ease;
+    }
+
+    .download-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: #2563eb;
+      min-height: 20px;
+    }
+
+    .hint {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.8rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>Stumble Cups</h2>
+  </header>
+
+  <main>
+    <div class="box">
+      <div class="icon-circle">🏆</div>
+      <h1>تحميل تطبيق Stumble Cups</h1>
+      <p class="desc">اضغط على زر التحميل الأزرق بالأسفل لبدء تنزيل ملف التثبيت مباشرة.</p>
+
+      <div class="info-row">
+        <span class="pill">ملف APK</span>
+        <span class="pill">نسخة 1.0</span>
+      </div>
+
+      <!-- تأكد أن اسم الملف يطابق اسم ملف الـ APK في المستودع -->
+      <a id="downloadBtn" href="./app.apk" download="Stumble-Cups.apk" class="download-btn">
+        <span>تحميل الآن</span>
+      </a>
+
+      <div id="statusMsg" class="status-msg"></div>
+
+      <div class="hint">
+        إذا ظهرت رسالة تأكيد من المتصفح، اضغط "تنزيل" لبدء حفظ الملف على جهازك.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const downloadBtn = document.getElementById("downloadBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    downloadBtn.addEventListener("click", () => {
+      statusMsg.textContent = "بدأ التنزيل... راقب شريط التنزيلات في جهازك.";
+    });
+  </script>
+
+</body>
+</html>
