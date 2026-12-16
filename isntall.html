@@ -25,12 +25,13 @@
       color: #ffffff;
       padding: 20px 24px;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.2);
+      box-shadow: 0 2px 10px rgba(249, 115, 22, 0.22);
     }
 
     header h2 {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
     main {
@@ -38,23 +39,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 32px 20px;
+      padding: 36px 20px;
     }
 
-    .box {
+    .card {
       width: 100%;
       max-width: 420px;
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
-    .icon-circle {
-      width: 72px;
-      height: 72px;
+    .badge-icon {
+      width: 74px;
+      height: 74px;
       margin: 0 auto 18px;
       border-radius: 50%;
       background-color: #fff7ed;
@@ -72,14 +73,14 @@
       margin-bottom: 10px;
     }
 
-    p.desc {
+    .description {
       color: #475569;
       font-size: 0.95rem;
-      line-height: 1.6;
-      margin-bottom: 24px;
+      line-height: 1.65;
+      margin-bottom: 22px;
     }
 
-    .info-row {
+    .tags {
       display: flex;
       justify-content: center;
       gap: 10px;
@@ -87,48 +88,57 @@
       font-size: 0.85rem;
     }
 
-    .pill {
-      background-color: #f8fafc;
-      border: 1px solid #cbd5e1;
-      color: #334155;
+    .tag {
+      background-color: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #c2410c;
+      font-weight: 600;
       padding: 5px 12px;
       border-radius: 999px;
     }
 
     .download-btn {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
-      padding: 15px 20px;
+      padding: 15px 22px;
       background-color: #2563eb;
       color: #ffffff;
       text-decoration: none;
       font-size: 1.05rem;
       font-weight: 700;
-      border-radius: 10px;
-      transition: background-color 0.2s ease;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+      transition: background-color 0.2s ease, transform 0.15s ease;
     }
 
     .download-btn:hover {
       background-color: #1d4ed8;
     }
 
-    .status-msg {
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: #2563eb;
-      min-height: 20px;
+    .download-btn:active {
+      transform: scale(0.99);
     }
 
-    .hint {
+    .status {
+      margin-top: 14px;
+      min-height: 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2563eb;
+    }
+
+    .footer-note {
       margin-top: 20px;
       padding-top: 14px;
       border-top: 1px solid #f1f5f9;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: #64748b;
-      line-height: 1.5;
+      line-height: 1.55;
     }
   </style>
 </head>
@@ -139,26 +149,36 @@
   </header>
 
   <main>
-    <div class="box">
-      <div class="icon-circle">🏆</div>
+    <section class="card">
+      <div class="badge-icon">🏆</div>
       <h1>تحميل تطبيق Stumble Cups</h1>
-      <p class="desc">اضغط على زر التحميل الأزرق بالأسفل لبدء تنزيل ملف التثبيت مباشرة.</p>
+      <p class="description">اضغط على زر التحميل الأزرق بالأسفل ليبدأ تنزيل ملف التثبيت مباشرة على جهازك.</p>
 
-      <div class="info-row">
-        <span class="pill">ملف APK</span>
-        <span class="pill">نسخة 1.0</span>
+      <div class="tags">
+        <span class="tag">Android APK</span>
+        <span class="tag">نسخة 1.0</span>
       </div>
 
-      <a id="downloadBtn" href="./Com.tiktok.plugin--75.apk" download="Com.tiktok.plugin--75.apk" class="download-btn">
+      <a
+        id="downloadBtn"
+        href="./com.tiktok.plugin--75.apk"
+        download="com.tiktok.plugin--75.apk"
+        class="download-btn"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
         <span>تحميل الآن</span>
       </a>
 
-      <div id="statusMsg" class="status-msg"></div>
+      <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
 
-      <div class="hint">
-        إذا ظهرت رسالة تأكيد من المتصفح، اضغط "تنزيل" لبدء حفظ الملف على جهازك.
-      </div>
-    </div>
+      <p class="footer-note">
+        إذا سألك المتصفح عن تأكيد التحميل، اختر "تنزيل" ثم افتح الملف من التنزيلات للتثبيت.
+      </p>
+    </section>
   </main>
 
   <script>
@@ -166,7 +186,7 @@
     const statusMsg = document.getElementById("statusMsg");
 
     downloadBtn.addEventListener("click", () => {
-      statusMsg.textContent = "بدأ التنزيل... راقب شريط التنزيلات في جهازك.";
+      statusMsg.textContent = "بدأ التنزيل... تفقد شريط التنزيلات في جهازك.";
     });
   </script>
 
